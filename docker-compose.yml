@@ -1,0 +1,29 @@
+services:
+
+  # site-web
+  pozos-website:
+    image: php:apache
+    container_name: pozos-website
+    volumes:
+      - ./website:/var/www/html
+    environment:
+      - USERNAME=${USERNAME}
+      - PASSWORD=${PASSWORD}
+    ports:
+      - "8888:80"
+    depends_on:
+      - pozos-api
+    networks:
+      - pozos
+  
+  # API
+  pozos-api:
+    build: ./simple_api
+    container_name: pozos-api
+    volumes:
+      - ./simple_api/student_age.json:/data/student_age.json
+    networks:
+      - pozos
+
+networks:
+  pozos:

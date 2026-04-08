@@ -1,0 +1,30 @@
+FROM python:3.11-slim
+
+LABEL maintainer="215707@supinfo.com"
+
+# Install dependencies système
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    libsasl2-dev \
+    libldap2-dev \
+    gcc \
+    libssl-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Installer dépendances Python
+RUN pip install --no-cache-dir flask flask_httpauth flask_simpleldap python-dotenv
+
+# Copier le code
+COPY student_age.py /app/student_age.py
+
+# Dossier de travail
+WORKDIR /app
+
+# Volume pour data
+VOLUME ["/data"]
+
+# Port exposé
+EXPOSE 5000
+
+# Commande de démarrage
+CMD ["python", "student_age.py"]
